@@ -17,7 +17,7 @@ tasks:
       CGO_ENABLED: 1
       GODEBUG: cgocheck=0
     cmds:
-      - go run -ldflags "-X github.com/kirsrus/iso2repo/cmd.version={{.GIT_VERSION}}" --race -v main.go --level debug
+      - go1.20.14 run -ldflags "-X github.com/kirsrus/iso2repo/cmd.version={{.GIT_VERSION}}" --race -v main.go --level debug
 
   build:
     deps: [clean]
@@ -33,7 +33,7 @@ tasks:
       GOOS: windows
       GODEBUG: cgocheck=0
     cmds:
-      - go build -ldflags "-X github.com/kirsrus/iso2repo/cmd.version={{.GIT_VERSION}}" -v -o build/iso2repo.exe main.go
+      - go1.20.14 build -ldflags "-X github.com/kirsrus/iso2repo/cmd.version={{.GIT_VERSION}}" -v -o build/iso2repo.exe main.go
 
   build_linux:
     env:
@@ -41,7 +41,7 @@ tasks:
       GOOS: linux
       GODEBUG: cgocheck=0
     cmds:
-      - go build -ldflags "-X github.com/kirsrus/iso2repo/cmd.version={{.GIT_VERSION}}" -v -o build/iso2repo main.go
+      - go1.20.14 build -ldflags "-X github.com/kirsrus/iso2repo/cmd.version={{.GIT_VERSION}}" -v -o build/iso2repo main.go
 
   lint:
     cmds:
